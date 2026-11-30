@@ -1,0 +1,15 @@
+name: Publish Helm chart
+#run-name: ${{ github.actor }} triggered a ${{ github.event_name }} on ${{ github.ref }}
+
+on:
+  push:
+    tags:  # v*** to publish, v***-<anything> - prerelease
+      - v*
+
+jobs:
+  publish-chart:
+    uses: dark-penguin/actions/.github/workflows/publish-chart.yml@master
+    secrets: inherit  # Otherwise the token doesn't make it there!
+    permissions:  # Allow the imported workflow to write to this repository's releases
+      contents: write
+      packages: write
